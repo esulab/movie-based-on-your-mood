@@ -1,0 +1,483 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Based On Mood 🎀</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:'Poppins',sans-serif;
+background:linear-gradient(135deg,#fff0f5,#ffe4ec,#ffd6e7);
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:30px;
+}
+
+.container{
+width:100%;
+max-width:900px;
+background:rgba(255,255,255,0.8);
+backdrop-filter:blur(10px);
+border-radius:30px;
+padding:40px;
+box-shadow:0 15px 35px rgba(255,182,193,0.35);
+text-align:center;
+border:3px solid #ffd0e1;
+}
+
+h1{
+font-family:'Playfair Display',serif;
+font-size:3rem;
+color:#d85c8c;
+margin-bottom:10px;
+}
+
+.subtitle{
+color:#9d5c74;
+margin-bottom:30px;
+}
+
+select{
+width:100%;
+padding:15px;
+border-radius:15px;
+border:none;
+outline:none;
+font-size:1rem;
+background:#fff;
+color:#d85c8c;
+margin-bottom:20px;
+box-shadow:0 5px 15px rgba(0,0,0,0.05);
+}
+
+button{
+background:#ff8fb1;
+color:white;
+border:none;
+padding:15px 35px;
+border-radius:30px;
+font-size:1rem;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+background:#ff6f9d;
+transform:translateY(-2px);
+}
+
+.result{
+margin-top:35px;
+padding:25px;
+border-radius:20px;
+background:white;
+box-shadow:0 10px 25px rgba(255,182,193,.25);
+display:none;
+}
+
+.result h2{
+color:#d85c8c;
+margin-bottom:15px;
+}
+
+.movie-list{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:12px;
+margin-top:20px;
+}
+
+.movie-card{
+background:#fff5f8;
+padding:15px;
+border-radius:15px;
+border:2px solid #ffd0e1;
+font-weight:500;
+color:#a34c6c;
+}
+
+.bow{
+font-size:2rem;
+margin-bottom:10px;
+}
+
+footer{
+margin-top:25px;
+color:#b6788d;
+font-size:.9rem;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="bow">🎀</div>
+
+<h1>Movie Based On Mood</h1>
+<p class="subtitle">Find the perfect movie for how you're feeling right now ✨</p>
+
+<select id="moodSelect">
+
+<option value="">Choose your feeling...</option>
+
+<option>Accepting</option>
+<option>Calm</option>
+<option>Content</option>
+<option>Peaceful</option>
+<option>Relaxed</option>
+
+<option>Amazed</option>
+<option>Delighted</option>
+<option>Ecstatic</option>
+<option>Happy</option>
+<option>Inspired</option>
+<option>Thrilled</option>
+
+<option>Angry</option>
+<option>Frustrated</option>
+<option>Hostile</option>
+<option>Resentful</option>
+
+<option>Brave</option>
+<option>Confident</option>
+<option>Determined</option>
+<option>Strong</option>
+<option>Proud</option>
+
+<option>Loving</option>
+<option>Compassion</option>
+<option>Empathy</option>
+<option>Caring</option>
+
+<option>Curious</option>
+<option>Interested</option>
+<option>Intrigued</option>
+<option>Fascinated</option>
+
+<option>Heartbroken</option>
+<option>Grief</option>
+<option>Lonely</option>
+<option>Melancholy</option>
+
+<option>Numb</option>
+<option>Isolated</option>
+<option>Withdrawn</option>
+<option>Empty</option>
+
+<option>Afraid</option>
+<option>Anxious</option>
+<option>Terrified</option>
+<option>Worried</option>
+
+<option>Grateful</option>
+<option>Thankful</option>
+<option>Blessed</option>
+
+<option>Hopeful</option>
+<option>Optimistic</option>
+
+<option>Guilt</option>
+<option>Regret</option>
+<option>Remorseful</option>
+
+<option>Powerless</option>
+<option>Trapped</option>
+
+<option>Tender</option>
+<option>Vulnerable</option>
+
+<option>Stressed</option>
+<option>Burned out</option>
+<option>Overwhelm</option>
+
+<option>Doubt</option>
+<option>Skeptical</option>
+<option>Unsure</option>
+
+</select>
+
+<button onclick="findMovie()">Find My Movie 🎬</button>
+
+<div class="result" id="result">
+<h2 id="category"></h2>
+<p id="description"></p>
+<div class="movie-list" id="movies"></div>
+</div>
+
+<footer>
+Made with ♡ and pink ribbons 🎀
+</footer>
+
+</div>
+
+<script>
+
+const moodGroups = {
+
+accepting:{
+feelings:["Accepting","Calm","Content","Peaceful","Relaxed"],
+title:"🌸 Peaceful & Accepting",
+description:"Movies that feel warm, comforting and fulfilling.",
+movies:[
+"It's a Wonderful Life",
+"Life Is Beautiful",
+"The Intouchables",
+"Amélie",
+"Good Will Hunting",
+"The Sound of Music",
+"Finding Nemo",
+"Up"
+]
+},
+
+joy:{
+feelings:["Amazed","Delighted","Ecstatic","Happy","Inspired","Thrilled"],
+title:"✨ Joy & Aliveness",
+description:"Magical adventures and uplifting stories.",
+movies:[
+"Back to the Future",
+"Toy Story",
+"Toy Story 3",
+"Coco",
+"La La Land",
+"Spirited Away",
+"WALL·E",
+"The Lord of the Rings Trilogy"
+]
+},
+
+angry:{
+feelings:["Angry","Frustrated","Hostile","Resentful"],
+title:"🔥 Angry",
+description:"Powerful stories that channel intense emotions.",
+movies:[
+"American History X",
+"Django Unchained",
+"Joker",
+"Fight Club",
+"Taxi Driver",
+"The Wolf of Wall Street"
+]
+},
+
+courage:{
+feelings:["Brave","Confident","Determined","Strong","Proud"],
+title:"⚔️ Courageous & Powerful",
+description:"Movies about resilience and strength.",
+movies:[
+"Gladiator",
+"Braveheart",
+"Saving Private Ryan",
+"Rocky",
+"Batman Begins",
+"The Dark Knight",
+"The Dark Knight Rises"
+]
+},
+
+love:{
+feelings:["Loving","Compassion","Empathy","Caring"],
+title:"💗 Connected & Loving",
+description:"Heartwarming stories filled with empathy.",
+movies:[
+"Forrest Gump",
+"The Green Mile",
+"Schindler's List",
+"Good Will Hunting",
+"The Shawshank Redemption",
+"A Beautiful Mind"
+]
+},
+
+curious:{
+feelings:["Curious","Interested","Intrigued","Fascinated"],
+title:"🪞 Curious & Fascinated",
+description:"Mind-bending films that spark wonder.",
+movies:[
+"Inception",
+"Interstellar",
+"The Prestige",
+"Memento",
+"The Matrix",
+"The Truman Show",
+"2001: A Space Odyssey",
+"Blade Runner",
+"Blade Runner 2049"
+]
+},
+
+sad:{
+feelings:["Heartbroken","Grief","Lonely","Melancholy"],
+title:"🌧️ Sadness & Despair",
+description:"Emotional stories that resonate deeply.",
+movies:[
+"The Pianist",
+"Requiem for a Dream",
+"The Hunt",
+"One Flew Over the Cuckoo's Nest",
+"Parasite",
+"Oldboy"
+]
+},
+
+numb:{
+feelings:["Numb","Isolated","Withdrawn","Empty"],
+title:"🌫️ Numb & Disconnected",
+description:"Atmospheric films exploring detachment.",
+movies:[
+"The Shining",
+"Apocalypse Now",
+"Full Metal Jacket",
+"The Thing"
+]
+},
+
+fear:{
+feelings:["Afraid","Anxious","Terrified","Worried"],
+title:"👁️ Fear",
+description:"Thrillers and horror classics.",
+movies:[
+"Alien",
+"The Silence of the Lambs",
+"Psycho",
+"The Exorcist",
+"Jaws",
+"Se7en"
+]
+},
+
+grateful:{
+feelings:["Grateful","Thankful","Blessed"],
+title:"🙏 Grateful",
+description:"Stories that remind us of life's gifts.",
+movies:[
+"The Shawshank Redemption",
+"It's a Wonderful Life",
+"Life Is Beautiful",
+"Forrest Gump",
+"The Intouchables"
+]
+},
+
+hopeful:{
+feelings:["Hopeful","Optimistic"],
+title:"🌟 Hopeful",
+description:"Inspiring stories about overcoming adversity.",
+movies:[
+"The Shawshank Redemption",
+"Rocky",
+"Good Will Hunting",
+"A Beautiful Mind",
+"The Return of the King"
+]
+},
+
+guilt:{
+feelings:["Guilt","Regret","Remorseful"],
+title:"🕯️ Guilt & Regret",
+description:"Powerful stories of consequences and redemption.",
+movies:[
+"The Godfather",
+"The Godfather Part II",
+"Mystic River",
+"Oldboy"
+]
+},
+
+powerless:{
+feelings:["Powerless","Trapped"],
+title:"⛓️ Powerless",
+description:"Stories about fighting against impossible odds.",
+movies:[
+"12 Angry Men",
+"One Flew Over the Cuckoo's Nest",
+"Parasite",
+"The Pianist",
+"Schindler's List"
+]
+},
+
+tender:{
+feelings:["Tender","Vulnerable"],
+title:"🌹 Tender & Vulnerable",
+description:"Gentle emotional stories.",
+movies:[
+"Eternal Sunshine of the Spotless Mind",
+"Her",
+"Amélie",
+"Good Will Hunting",
+"La La Land"
+]
+},
+
+stressed:{
+feelings:["Stressed","Burned out","Overwhelm"],
+title:"⚡ Stressed & Tense",
+description:"Intense, high-energy experiences.",
+movies:[
+"Whiplash",
+"1917",
+"The Departed",
+"Goodfellas",
+"Uncut Gems"
+]
+},
+
+doubt:{
+feelings:["Doubt","Skeptical","Unsure"],
+title:"🌀 Unsettled & Doubtful",
+description:"Mysteries that keep you questioning.",
+movies:[
+"The Usual Suspects",
+"Vertigo",
+"Rear Window",
+"North by Northwest",
+"Citizen Kane"
+]
+}
+
+};
+
+function findMovie(){
+
+const mood = document.getElementById("moodSelect").value;
+const result = document.getElementById("result");
+const category = document.getElementById("category");
+const description = document.getElementById("description");
+const movies = document.getElementById("movies");
+
+for(const group in moodGroups){
+
+if(moodGroups[group].feelings.includes(mood)){
+
+category.textContent = moodGroups[group].title;
+description.textContent = moodGroups[group].description;
+
+movies.innerHTML = moodGroups[group].movies
+.map(movie => `<div class="movie-card">🎬 ${movie}</div>`)
+.join("");
+
+result.style.display="block";
+break;
+}
+}
+}
+
+</script>
+
+</body>
+</html>
+```
